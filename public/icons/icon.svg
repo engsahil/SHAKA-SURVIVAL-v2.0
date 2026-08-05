@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Shaka Survival">
+  <rect width="512" height="512" rx="96" fill="#0d2b16"/>
+  <rect x="18" y="18" width="476" height="476" rx="80" fill="none" stroke="#f5b642" stroke-width="20"/>
+  <text x="256" y="352" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="300" fill="#ffffff">S</text>
+  <path d="M330 150 q60 -46 118 -28 q-10 62 -84 74 q-30 4 -34 -46z" fill="#3fbf63"/>
+  <path d="M336 158 q44 -30 96 -24" fill="none" stroke="#0d2b16" stroke-width="10" stroke-linecap="round"/>
+</svg>

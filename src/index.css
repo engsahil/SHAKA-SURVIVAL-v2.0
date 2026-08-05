@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  --wood-1: #a4682f;
+  --wood-2: #8a5322;
+  --wood-3: #6f3f18;
+  --gold-1: #ffe08a;
+  --gold-2: #f5b642;
+  --gold-3: #b3720f;
+  --jungle-1: #0d2b16;
+  --jungle-2: #17482a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b1f12;
+  font-family: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  color: #fff6de;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+.font-display {
+  font-family: "Luckiest Guy", "Baloo 2", Impact, sans-serif;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Wooden panel ---------- */
+.wood {
+  background-image: repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 2px,
+      rgba(255, 255, 255, 0.04) 3px,
+      rgba(255, 255, 255, 0.0) 22px,
+      rgba(0, 0, 0, 0.13) 25px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.06) 0px,
+      rgba(0, 0, 0, 0.0) 5px,
+      rgba(255, 255, 255, 0.045) 9px,
+      rgba(0, 0, 0, 0.05) 15px
+    ),
+    linear-gradient(180deg, var(--wood-1) 0%, var(--wood-2) 55%, var(--wood-3) 100%);
+}
+
+.wood-dark {
+  background-image: repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.2) 0px,
+      rgba(0, 0, 0, 0.2) 2px,
+      rgba(255, 255, 255, 0.03) 3px,
+      rgba(255, 255, 255, 0) 18px
+    ),
+    linear-gradient(180deg, #7c4a1e 0%, #5e3413 100%);
+}
+
+.gold-frame {
+  border: 3px solid transparent;
+  border-radius: 18px;
+  background-clip: padding-box;
+  box-shadow:
+    0 0 0 3px var(--gold-3),
+    0 0 0 6px var(--gold-2),
+    0 0 0 8px #7a4a09,
+    0 12px 26px rgba(0, 0, 0, 0.5),
+    inset 0 3px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.gold-frame-sm {
+  box-shadow:
+    0 0 0 2px var(--gold-3),
+    0 0 0 4px var(--gold-2),
+    0 6px 14px rgba(0, 0, 0, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.32);
+}
+
+.text-emboss {
+  color: #ffe9b6;
+  text-shadow:
+    0 2px 0 #6b3d10,
+    0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.rivet {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #e0a437 55%, #8a5c0d 100%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.6),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Buttons ---------- */
+.wbtn {
+  position: relative;
+  border-radius: 12px;
+  transition:
+    transform 90ms ease,
+    filter 140ms ease;
+  will-change: transform;
+}
+.wbtn:hover {
+  filter: brightness(1.1) saturate(1.05);
+  transform: translateY(-2px);
+}
+.wbtn:active {
+  transform: translateY(2px) scale(0.985);
+  filter: brightness(0.94);
+}
+.wbtn:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-soft,
+  .shine::after {
+    animation: none;
+  }
+  .pop-in {
+    animation-duration: 1ms;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.86) translateY(14px);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.02) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pop-in {
+  animation: pop-in 260ms cubic-bezier(0.22, 1.1, 0.36, 1) both;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.float-soft {
+  animation: float-soft 3.4s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  width: 35%;
+  animation: shine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Notched-device safe areas */
+.safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.safe-t {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-b {
+  padding-bottom: env(safe-area-inset-bottom);
+}

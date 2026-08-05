@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>SHAKA SURVIVAL — Jungle Endless Runner</title>
+    <meta name="description" content="SHAKA SURVIVAL v2.0 — a lightweight jungle endless runner. Jump, slide, grab coins and beat your best. Installable and fully playable offline." />
+
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#1d3b1f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="Shaka Survival" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="icon" type="image/png" href="./icons/icon-512.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-512.png" />
+
+    <!-- iOS standalone -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Shaka Survival" />
+
+    <!-- Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SHAKA SURVIVAL — Jungle Endless Runner" />
+    <meta property="og:description" content="Jump, slide, collect coins and chase your high score. Installable PWA, playable offline." />
+    <meta property="og:image" content="icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SHAKA SURVIVAL — Jungle Endless Runner" />
+    <meta name="twitter:description" content="A lightweight installable jungle runner. Play offline." />
+    <meta name="twitter:image" content="icons/icon-512.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Baloo+2:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Pre-hydration splash — replaced the instant React mounts */
+      #ss-splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: radial-gradient(ellipse at center, #17482a 0%, #0b1f12 78%);
+        font-family: "Baloo 2", system-ui, sans-serif;
+      }
+      #ss-splash .ring {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 6px solid rgba(245, 182, 66, 0.25);
+        border-top-color: #f5b642;
+        animation: ss-spin 0.9s linear infinite;
+      }
+      #ss-splash .title {
+        font-family: "Luckiest Guy", Impact, sans-serif;
+        letter-spacing: 0.08em;
+        font-size: clamp(22px, 6vw, 34px);
+        color: #ffe9b6;
+        text-shadow: 0 3px 0 #6b3d10, 0 6px 14px rgba(0, 0, 0, 0.6);
+      }
+      #ss-splash .ver {
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        color: #8ff0a4;
+        opacity: 0.85;
+      }
+      @keyframes ss-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="ss-splash" role="status" aria-label="Loading Shaka Survival">
+        <div class="ring"></div>
+        <div class="title">SHAKA SURVIVAL</div>
+        <div class="ver">VERSION 2.0</div>
+      </div>
+    </div>
+    <noscript>SHAKA SURVIVAL requires JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
